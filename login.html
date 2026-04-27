@@ -68,6 +68,9 @@ function login() {
     if (username === 'admin' && password === 'password') {
         alert('Login successful!');
         window.location.href = "index.html";
+     } else if (username === 'user' && password === 'password') {
+        alert('User Login successful!');
+        window.location.href = "user.html";
     } else {
         alert('Invalid username or password');
     }
