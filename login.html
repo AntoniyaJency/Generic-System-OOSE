@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+}
+
+h1{
+    text-align: center;
+}
+
+div{
+    background-color: lightblue;
+    text-align: center;
+    margin:auto;
+    width: 300px;
+    padding: 20px;
+    margin-top: 200px;
+    border-radius: 10px;
+    box-shadow: #170b0b 0px 5px 15px;
+}
+
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 9px;;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 19px;
+    box-sizing: border-box;
+}
+
+input:placeholder-shown {
+    color: #170b0b;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #043f58;
+    color: white;
+    border: none;
+    border-radius: 19px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #032f47;
+}
+    </style>
+</head>
+<body>
+    <div>
+        <h1>LOGIN</h1>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script>
+function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    if (username === 'admin' && password === 'password') {
+        alert('Login successful!');
+        window.location.href = "index.html";
+    } else {
+        alert('Invalid username or password');
+    }
+}
+    </script>
+</body>
+</html>

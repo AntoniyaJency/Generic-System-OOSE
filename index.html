@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+}
+        .navbar {
+            background-color: hsl(0, 0%, 20%);
+            overflow: hidden;
+            border-radius: 20px;
+            text-align: center;
+            margin-left: 100px;
+            margin-right: 100px;
+        }
+        .navbar a {
+            float: none;
+            display: inline-block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: hsl(0, 0%, 80%);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Logout</a>
+    </div>
+    <div>
+        <center>
+            <h1>Library Management System</h1>
+            <div class="input-content">
+            <h2>Add Record</h2>
+            <input type="text" id="data">
+            <button onclick="addRecord()">Add</button>
+
+            <h2>Delete Record</h2>
+            <input type="text" id="deleteData">
+            <button onclick="deleteRecord()">Delete</button>
+
+            <h2>View Records</h2>
+            <button onclick="viewRecords()">View</button>
+
+            <pre id="output"></pre>
+            </div>
+        </center>
+    </div>
+    <script>
+function addRecord() {
+    let data = document.getElementById("data").value;
+
+    fetch("http://localhost:8000/add", {
+        method: "POST",
+        body: data
+    }).then(() => alert("Added"));
+}
+
+function deleteRecord() {
+    let data = document.getElementById("deleteData").value;
+
+    fetch("http://localhost:8000/delete", {
+        method: "POST",
+        body: data
+    }).then(() => alert("Deleted"));
+}
+
+function viewRecords() {
+    fetch("http://localhost:8000/view")
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("output").innerText = data;
+    });
+}
+</script>
+
+</body>
+</html>
