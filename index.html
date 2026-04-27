@@ -43,48 +43,52 @@
         <center>
             <h1>Library Management System</h1>
             <div class="input-content">
-            <h2>Add Record</h2>
-            <input type="text" id="data">
-            <button onclick="addRecord()">Add</button>
+                <h2>Add Record</h2>
+                <input type="text" id="data">
+                <button onclick="addRecord()">Add</button>
 
-            <h2>Delete Record</h2>
-            <input type="text" id="deleteData">
-            <button onclick="deleteRecord()">Delete</button>
+                <h2>Delete Record</h2>
+                <input type="text" id="deleteData">
+                <button onclick="deleteRecord()">Delete</button>
 
-            <h2>View Records</h2>
-            <button onclick="viewRecords()">View</button>
+                <h2>View Records</h2>
+                <button onclick="viewRecords()">View</button>
 
-            <pre id="output"></pre>
+                <pre id="output"></pre>
             </div>
         </center>
     </div>
     <script>
-function addRecord() {
-    let data = document.getElementById("data").value;
 
-    fetch("http://localhost:8000/add", {
-        method: "POST",
-        body: data
-    }).then(() => alert("Added"));
-}
+        function addRecord() {
+            let data = document.getElementById("data").value;
 
-function deleteRecord() {
-    let data = document.getElementById("deleteData").value;
+            fetch("http://localhost:8000/add", {
+                method: "POST",
+                body: data
+            }).then(() => alert("Added"));
+        }
 
-    fetch("http://localhost:8000/delete", {
-        method: "POST",
-        body: data
-    }).then(() => alert("Deleted"));
-}
 
-function viewRecords() {
-    fetch("http://localhost:8000/view")
-    .then(res => res.text())
-    .then(data => {
-        document.getElementById("output").innerText = data;
-    });
-}
-</script>
+        function deleteRecord() {
+            let data = document.getElementById("deleteData").value;
+
+            fetch("http://localhost:8000/delete", {
+                method: "POST",
+                body: data
+            }).then(() => alert("Deleted"));
+        }
+
+
+        function viewRecords() {
+            fetch("http://localhost:8000/view")
+                .then(res => res.text())
+                .then(data => {
+                document.getElementById("output").innerText = data;
+            });
+        }
+
+    </script>
 
 </body>
 </html>
